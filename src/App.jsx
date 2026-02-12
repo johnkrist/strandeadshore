@@ -4,6 +4,8 @@ import { GlobalStyle } from './styles/GlobalStyle';
 import * as S from './styles/AppStyles'; // Importa todos os estilos como 'S'
 
 // Componentes
+import { Lore } from "./components/Lore";
+import  Roadmap  from "./components/Roadmap"; // Certifique-se de que o export no arquivo é 'export const Roadmap' ou ajuste aqui
 import { Inventory } from './components/Inventory';
 import { ScavengeBox } from './components/ScavengeBox';
 import { Modal } from './components/Modal';
@@ -40,12 +42,13 @@ export default function App() {
     }, 800);
   };
 
- return (
+  return (
     <>
       <GlobalStyle />
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
       <S.Layout>
+        {/* HEADER */}
         <S.Header>
           <div style={{fontWeight: 900, fontSize: '1.2rem', fontStyle: 'italic'}}>
             STRAANDED<span style={{color: theme.colors.primary}}>SHORE</span>
@@ -55,8 +58,9 @@ export default function App() {
           </S.PlayButton>
         </S.Header>
 
+        {/* SEÇÃO PRINCIPAL (HERO) */}
         <S.HeroSection>
-          {/* COLUNA DA ESQUERDA: Título e Logs do Github */}
+          {/* COLUNA DA ESQUERDA: Título e Logs */}
           <div>
             <h1 style={{fontSize: '5.5rem', lineHeight: 0.85, margin: 0, fontWeight: 900}}>
               A COSTA <br/>
@@ -79,11 +83,10 @@ export default function App() {
             </S.GithubCard>
           </div>
           
-          {/* COLUNA DA DIREITA: Inventário e Botão dinâmico */}
+          {/* COLUNA DA DIREITA: Inventário e Mecânica */}
           <div style={{position: 'relative'}}>
             <Inventory items={inventory} />
 
-            {/* AQUI ESTÁ A LÓGICA: Se o inventário NÃO estiver cheio, mostra o Baú. Se estiver, mostra o Registro. */}
             {!inventory.every(slot => slot !== null) ? (
               <ScavengeBox 
                 onRoll={handleRoll} 
@@ -92,10 +95,9 @@ export default function App() {
                 disabled={false} 
               />
             ) : (
-              /* FORMULÁRIO QUE APARECE QUANDO ENCHE O INVENTÁRIO */
               <S.GithubCard style={{ border: `1px solid ${theme.colors.meta}`, background: 'rgba(0, 40, 40, 0.2)' }}>
                 <div style={{ color: theme.colors.meta, fontWeight: 'bold', marginBottom: '10px', textAlign: 'center', fontSize: '1rem' }}>
-                  📦 INVENTÁRIO CHEIO!
+                  Box INVENTÁRIO CHEIO!
                 </div>
                 <p style={{ fontSize: '0.8rem', marginBottom: '20px', textAlign: 'center', color: '#ccc' }}>
                   Você encontrou itens raros. Salve seu progresso para não perdê-los no próximo naufrágio.
@@ -121,6 +123,19 @@ export default function App() {
             )}
           </div>
         </S.HeroSection>
+
+        {/* --- NOVAS SEÇÕES DE CONTEÚDO --- */}
+        <hr style={{ border: '0', borderTop: '1px solid #333', margin: '40px 0' }} />
+        
+        <Lore />
+        
+        <Roadmap />
+
+        {/* RODAPÉ SIMPLES */}
+        <footer style={{ textAlign: 'center', padding: '40px', color: theme.colors.textDim, fontSize: '0.8rem' }}>
+          © 2026 STRAANDED SHORE - O SAL CORRÓI TUDO, EXCETO O OURO.
+        </footer>
+
       </S.Layout>
     </>
   );
